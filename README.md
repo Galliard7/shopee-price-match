@@ -74,6 +74,17 @@ The best submission combined:
     └── final-submission-lasso-ensemble.ipynb       # Final submission: LASSO ensemble + phash
 ```
 
+
+## Kaggle Notebooks
+
+Key notebooks published on Kaggle ([illidan7](https://www.kaggle.com/illidan7)):
+
+- [LitResNext_Shopee](https://www.kaggle.com/code/illidan7/litresnext-shopee) (2 upvotes)
+- [Shopee_LastShot](https://www.kaggle.com/code/illidan7/shopee-lastshot) (2 upvotes)
+- [StaticThresholdBaselines](https://www.kaggle.com/code/illidan7/staticthresholdbaselines) (2 upvotes)
+- [DynamicThresholdDead1](https://www.kaggle.com/code/illidan7/dynamicthresholddead1)
+- [Eff-B4 + TFIDF - Vatsal](https://www.kaggle.com/code/illidan7/eff-b4-tfidf-vatsal)
+- [Shopee_RAPIDS](https://www.kaggle.com/code/illidan7/shopee-rapids)
 ## Tech Stack
 
 - **Image Models**: EfficientNet (B0/B3/B4/B5/B6), NFNet-L0, DenseNet-121, ResNet18/50, ResNeXt-50 (timm, torchvision)
