@@ -1,5 +1,7 @@
 # Shopee Price Match Guarantee -- Kaggle Competition
 
+![Competition Header](assets/header.png)
+
 ## Overview
 
 The [Shopee Price Match Guarantee](https://www.kaggle.com/competitions/shopee-product-matching) competition (2021) challenged participants to identify which products in Shopee's catalog are the same, using product images and titles. Given ~34,000 training postings with images and Indonesian/English product titles, the task was to predict groups of matching products -- a large-scale product retrieval and matching problem.
@@ -50,6 +52,34 @@ The best submission combined:
 - LASSO logistic regression on pairwise cosine/Euclidean features for match prediction
 - Phash matching as a safety net
 - Top-k limiting to constrain prediction group sizes
+
+## Results
+
+| Model | CV F1 | Notes |
+|---|---|---|
+| EfficientNetB0 + TF-IDF + phash baseline | — | Three-signal static threshold |
+| DenseNet-121 + ArcFace | — | GroupKFold CV |
+| EfficientNet-B4 + ArcFace | — | Distance-thresholded KNN |
+| ResNeXt-50 + ArcFace | — | PyTorch Lightning, auto threshold |
+| NFNet-L0 + EfficientNet-B5 | — | Averaged image embeddings |
+| Sentence Transformer (XLM-R) | — | Multilingual text embeddings |
+| LightGBM dynamic threshold | — | Pairwise classifier on 18 features |
+| **Final LASSO ensemble** | **0.738** | Image + text + phash + top-k |
+
+## Architecture
+
+```mermaid
+graph LR
+    A["Product Listings<br>(images + titles)"] --> B1["Image Embeddings<br>NFNet-L0 + EffNet-B5<br>ArcFace metric learning"]
+    A --> B2["Text Embeddings<br>Sentence Transformer<br>(XLM-R multilingual)"]
+    A --> B3["Perceptual Hash"]
+    B1 --> C["Pairwise Features<br>cosine + Euclidean distances"]
+    B2 --> C
+    B3 --> C
+    C --> D["LASSO Logistic Regression<br>match prediction"]
+    D --> E["Numeric Unmatch<br>spec disagreement filter"]
+    E --> F["Product Groups"]
+```
 
 ## Repository Structure
 
